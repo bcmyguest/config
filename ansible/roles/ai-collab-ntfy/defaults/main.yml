@@ -73,3 +73,5 @@ ai_collab_ntfy_rate_limit_exempt_hosts:
 ai_collab_ntfy_attachment_file_size_limit: 15M
 ai_collab_ntfy_attachment_total_size_limit: 1G
 ai_collab_ntfy_attachment_expiry_duration: "{{ ai_collab_ntfy_cache_duration }}"
+# Daily attachment download/upload budget per visitor; every local client shares one (ntfy default 500M).
+ai_collab_ntfy_attachment_daily_bandwidth_limit: 5G
