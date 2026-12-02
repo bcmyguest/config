@@ -1,7 +1,6 @@
 ---
-# Clone ~/personal-memory and ensure Docker works. All stack configuration — backend,
-# LiteLLM routes (including memory-reflect), indexing, compose — is the personal-memory
-# ./setup wizard. See ~/personal-memory/README.md and config/machine.env.example.
+# Clone ~/personal-memory and ensure Docker works. Stack setup is a manual
+# ~/personal-memory/setup run; the role stopped calling it because the wizard hangs.
 
 - name: check the memory repo for local changes
   ansible.builtin.command:
@@ -59,16 +58,3 @@
     that: hindsight_docker.rc == 0
     fail_msg: "docker is not usable without sudo. Add your user to the docker group, log in again, then rerun."
     quiet: true
-
-# mise shims put node/npm first on PATH (non-interactive ansible has no
-# `mise activate`). run-setup.sh uses ./setup / npm run setup — not `npx .`.
-- name: delegate stack setup to the personal-memory wizard
-  ansible.builtin.command:
-    argv: ["{{ hindsight_repo_dir }}/scripts/run-setup.sh"]
-  environment:
-    PATH: "{{ ansible_env.HOME }}/.local/share/mise/shims:{{ ansible_env.PATH }}"
-  register: hindsight_setup
-  changed_when: >-
-    hindsight_setup.rc == 0 and
-    ("wizard: changed=0" not in hindsight_setup.stdout)
-  when: not ansible_check_mode

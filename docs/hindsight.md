@@ -1,12 +1,13 @@
 # Local Hindsight memory (ansible + personal-memory)
 
-**personal-memory owns setup.** The `./setup` wizard (`scripts/wizard.sh`) configures Docker,
-LiteLLM routes (including **`memory-reflect`**), secrets, indexing, and the coding-agent config
-link. Per-machine defaults live in **`~/personal-memory/config/machine.env`** (from
-`config/machine.env.example`, gitignored).
+**personal-memory owns setup.** `./setup` uses a **Clack** UI (`wizard/`, like `npx skills`) to
+pick the model backend first and query only that endpoint, then `scripts/wizard.sh` handles
+Docker, LiteLLM routes (**`memory-reflect`**), secrets, and indexing. Per-machine defaults:
+**`~/personal-memory/config/machine.env`** (from `machine.env.example`, gitignored). Needs Node
+18+ for interactive setup; `./setup --yes` is bash-only.
 
-Ansible only **clones** `~/personal-memory` and runs **`scripts/run-setup.sh`**, which starts
-`./setup` on a TTY or prints the command to run by hand.
+Ansible only **clones** `~/personal-memory` and checks Docker. Run `./setup` by hand; the
+role no longer calls `scripts/run-setup.sh` because the wizard hangs under ansible.
 
 ## Work laptop flow
 
