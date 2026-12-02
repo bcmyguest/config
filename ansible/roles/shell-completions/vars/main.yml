@@ -192,14 +192,11 @@ shell_completions_tools:
     requires: [codex]
     shells: [bash, zsh, fish]
     argv: [codex, completion, "{shell}"]
-  - name: cursor
-    requires: [cursor]
+  # Grok replaced Cursor: cursor-agent links to grok and runs `completion <shell>` as a prompt, which hangs.
+  - name: grok
+    requires: [grok]
     shells: [bash, zsh, fish]
-    argv: [cursor, generate-shell-completion, "{shell}"]
-  - name: cursor-agent
-    requires: [cursor-agent]
-    shells: [bash, zsh, fish]
-    argv: [cursor-agent, completion, "{shell}"]
+    argv: [grok, completions, "{shell}"]
   - name: zed
     requires: [zed]
     shells: [bash, zsh, fish]
