@@ -1,8 +1,67 @@
-# rtk (Rust Token Killer) user-global custom filters. The rtk binary itself
-# is installed outside ansible (cargo); this only manages the filter config
-# so custom filters (e.g. grepai) survive reprovisioning. Applied via
-# `rtk <tool> ...` fallthrough — the Claude Code hook only auto-rewrites
-# rtk's built-in commands.
+# rtk (Rust Token Killer): installs the Apache-2.0 rtk-oss static binary into
+# ~/.local/bin and deploys the user-global custom filters. Set pinned_version
+# (e.g. v1.3.0) to hold a release.
+
+- name: get latest release of rtk (cached)
+  ansible.builtin.include_role:
+    name: github-release-cached
+  vars:
+    gh_user: rtk-ai
+    gh_repo: rtk
+
+- name: choose version to install
+  ansible.builtin.set_fact:
+    rtk_version: "{{ pinned_version | default(release.tag | default('')) }}"
+  check_mode: false
+
+- name: get current rtk version
+  ansible.builtin.command:
+    argv: ["{{ rtk_bin }}", --version]
+  register: rtk_current_raw
+  failed_when: false
+  changed_when: false
+  check_mode: false
+
+- name: extract installed version
+  ansible.builtin.set_fact:
+    rtk_current: "{{ rtk_current_raw.stdout | default('') | regex_search('([0-9]+\\.[0-9]+\\.[0-9]+)', '\\1') | default([''], true) | first }}"
+  check_mode: false
+
+- name: show rtk versions
+  ansible.builtin.debug:
+    msg: "installed={{ rtk_current | default('none') }} target={{ rtk_version }}"
+
+- name: ensure ~/.local/bin exists
+  ansible.builtin.file:
+    path: "{{ ansible_facts['env']['HOME'] }}/.local/bin"
+    state: directory
+    mode: "0755"
+
+- name: download rtk checksums
+  ansible.builtin.uri:
+    url: "https://github.com/rtk-ai/rtk/releases/download/{{ rtk_version }}/checksums.txt"
+    return_content: true
+  register: rtk_checksums
+  when:
+    - not ansible_check_mode
+    - rtk_version | length > 0
+    - rtk_version | regex_replace('^v', '') != rtk_current
+
+- name: download rtk-oss tarball
+  ansible.builtin.get_url:
+    url: "https://github.com/rtk-ai/rtk/releases/download/{{ rtk_version }}/{{ rtk_asset }}"
+    dest: "/tmp/{{ rtk_asset }}"
+    checksum: "sha256:{{ rtk_checksums.content | regex_search('([0-9a-f]{64})\\s+\\*?' ~ (rtk_asset | regex_escape), '\\1') | first }}"
+    mode: "0644"
+  when: rtk_checksums is not skipped and rtk_checksums is defined and rtk_checksums.content is defined
+
+- name: install rtk binary
+  ansible.builtin.unarchive:
+    src: "/tmp/{{ rtk_asset }}"
+    dest: "{{ ansible_facts['env']['HOME'] }}/.local/bin"
+    include: [rtk]
+    mode: "0755"
+  when: rtk_checksums is not skipped and rtk_checksums is defined and rtk_checksums.content is defined
 
 - name: ensure rtk config dir exists
   ansible.builtin.file:

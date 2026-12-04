@@ -10,10 +10,3 @@ schema_version = 1
 # strip_ansi = true
 # strip_lines_matching = ["^\\s*$"]
 # max_lines = 40
-
-[filters.grepai]
-description = "Compact grepai search output (strip box art, blank lines)"
-match_command = "^grepai\\b"
-strip_ansi = true
-strip_lines_matching = ["^\\s*$", "^─+", "^───"]
-max_lines = 60
