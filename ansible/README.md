@@ -194,7 +194,7 @@ the vars file). `ansible` and `llama-server` are the others: one generated scrip
 covers each tool's whole family of commands. A sourced script registers every name
 by itself and needs no links.
 
-Covered: `mise`, `fnox`, `uv`, `uvx`, `rustup`, `cargo`, `gh`, `grepai`,
+Covered: `mise`, `fnox`, `uv`, `uvx`, `rustup`, `cargo`, `gh`,
 `zed`, `kitty`, `ansible`, plus `docker` from `ai-inference.yml`/`coding.yml`
 and `llama-server` from `ai-inference.yml`. `opencode` v2 has no completion
 generator (v1's `completion` subcommand is gone). Each tool declares which shells its generator genuinely supports,
@@ -258,7 +258,7 @@ The AI inference stack is **opt-in** and lives in its own playbook,
 whole stack, or one piece by tag:
 
 ```
-ansible-playbook ai-inference.yml --ask-become-pass               # docker + llama-cpp + lemond + openwebui + grepai
+ansible-playbook ai-inference.yml --ask-become-pass               # docker + llama-cpp + lemond + openwebui
 ansible-playbook ai-inference.yml --tags lemond --ask-become-pass # just lemond
 ```
 

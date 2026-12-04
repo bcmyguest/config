@@ -16,9 +16,6 @@
 #   - openwebui   chat frontend for lemond/ollama (docker container)
 #   - hindsight   local coding-agent memory: compose stack in ~/personal-memory
 #                 and the coding-agent plugin. Runs as you, no sudo
-#   - grepai      local semantic code search for coding agents; needs ollama
-#                 on PATH (not installed by ansible — see README), and pulls
-#                 the nomic-embed-text embedding model
 #   - shell-completions
 #                 regenerates shell completions for whatever of the above is
 #                 installed; shared with nvim.yml/coding.yml, runs last
@@ -63,8 +60,6 @@
       become: true
     - role: hindsight
       tags: [hindsight]
-    - role: grepai
-      tags: [grepai]
     # Last, same as in nvim.yml: it regenerates shell completions from the
     # binaries the roles above just installed/upgraded. Without it here, the
     # tools this playbook installs would only pick up completions later and by

@@ -178,10 +178,6 @@ shell_completions_tools:
     requires: [glab]
     shells: [bash, zsh, fish]
     argv: [glab, completion, -s, "{shell}"]
-  - name: grepai
-    requires: [grepai]
-    shells: [bash, zsh, fish]
-    argv: [grepai, completion, "{shell}"]
   # clap/complete: `codex completion <shell>` (default shell is bash). Verified
   # bash/zsh/fish all exit 0, write a script, and are byte-stable; the bash
   # script does not call _comp_initialize/_comp_compgen, so it is fine on

@@ -1,0 +1,4 @@
+---
+# rtk-oss is the Apache-2.0 edition; the default rtk binary changed licence in v1.0.
+rtk_bin: "{{ ansible_facts['env']['HOME'] }}/.local/bin/rtk"
+rtk_asset: "rtk-oss-{{ ansible_facts['architecture'] }}-unknown-linux-musl.tar.gz"

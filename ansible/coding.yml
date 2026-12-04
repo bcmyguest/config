@@ -19,9 +19,6 @@
 #   - shell-completions
 #                 regenerates shell completions for whatever of the above is
 #                 installed; shared with nvim.yml/ai-inference.yml, runs last
-#
-# grepai lives in ai-inference.yml (needs ollama, which lives alongside the
-# rest of the local-model stack).
 - hosts: localhost
   pre_tasks:
     # Install the galaxy deps so a fresh clone works with a bare `ansible-playbook
